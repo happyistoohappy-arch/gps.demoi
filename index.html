@@ -1,40 +1,29 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>IP Logger Demo</title>
+    <title>Connection Checker</title>
     <style>
         body {
-            background: #101010;
-            color: #00ff88;
-            font-family: monospace;
-            padding: 30px;
+            background: #111827;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 50px;
         }
         button {
-            padding: 12px;
+            padding: 15px 25px;
             cursor: pointer;
+            border-radius: 8px;
         }
     </style>
 </head>
 <body>
-    <h1>IP Logger Simulation</h1>
-    <p>Demo only — fictional IP addresses.</p>
+    <h1>Connection Checker</h1>
+    <p>Check your own public IP address.</p>
+    <p>Sharing your IP is entirely optional.</p>
 
-    <button onclick="simulate()">Simulate Visitor</button>
-    <div id="logs"></div>
-
-    <script>
-        function simulate() {
-            const ip = "192.0.2." +
-                (Math.floor(Math.random() * 254) + 1);
-
-            const entry = document.createElement("p");
-            entry.textContent =
-                new Date().toLocaleTimeString() +
-                " | Simulated IP: " + ip;
-
-            document.getElementById("logs")
-                .prepend(entry);
-        }
-    </script>
+    <button onclick="window.open('https://api.ipify.org', '_blank', 'noopener,noreferrer')">
+        View My IP
+    </button>
 </body>
 </html>

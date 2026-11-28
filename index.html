@@ -1,2 +1,40 @@
-<h1>GPS Simulation Demo</h1>
-<p>Connection successful!</p>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IP Logger Demo</title>
+    <style>
+        body {
+            background: #101010;
+            color: #00ff88;
+            font-family: monospace;
+            padding: 30px;
+        }
+        button {
+            padding: 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>IP Logger Simulation</h1>
+    <p>Demo only — fictional IP addresses.</p>
+
+    <button onclick="simulate()">Simulate Visitor</button>
+    <div id="logs"></div>
+
+    <script>
+        function simulate() {
+            const ip = "192.0.2." +
+                (Math.floor(Math.random() * 254) + 1);
+
+            const entry = document.createElement("p");
+            entry.textContent =
+                new Date().toLocaleTimeString() +
+                " | Simulated IP: " + ip;
+
+            document.getElementById("logs")
+                .prepend(entry);
+        }
+    </script>
+</body>
+</html>

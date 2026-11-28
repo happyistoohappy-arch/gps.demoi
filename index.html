@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Connection Checker</title>
+    <title>IP Sharing Consent</title>
     <style>
         body {
             background: #111827;
@@ -12,18 +12,39 @@
         }
         button {
             padding: 15px 25px;
+            margin: 10px;
             cursor: pointer;
             border-radius: 8px;
         }
     </style>
 </head>
 <body>
-    <h1>Connection Checker</h1>
-    <p>Check your own public IP address.</p>
-    <p>Sharing your IP is entirely optional.</p>
+    <h1>IP Sharing Consent</h1>
 
-    <button onclick="window.open('https://api.ipify.org', '_blank', 'noopener,noreferrer')">
-        View My IP
-    </button>
+    <p>The website owner is requesting your public IP address.</p>
+    <p>Only share it if you are comfortable doing so.</p>
+
+    <button onclick="agree()">Agree</button>
+    <button onclick="decline()">Decline</button>
+
+    <p id="status"></p>
+
+    <script>
+        function agree() {
+            window.open(
+                "https://api.ipify.org",
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+            document.getElementById("status").textContent =
+                "You may now share your IP privately with the website owner.";
+        }
+
+        function decline() {
+            document.getElementById("status").textContent =
+                "Request declined. No information shared.";
+        }
+    </script>
 </body>
 </html>
